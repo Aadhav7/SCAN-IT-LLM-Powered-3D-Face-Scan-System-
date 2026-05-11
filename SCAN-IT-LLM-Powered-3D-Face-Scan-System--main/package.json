@@ -2,6 +2,9 @@
   "name": "scan_it",
   "version": "1.0.0",
   "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "node -e \"console.log('No build step required for this static Express app')\"",
     "start": "node server.js",
@@ -15,9 +18,5 @@
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.15.1"
-  },
-  "devDependencies": {
-    "connect-livereload": "^0.6.1",
-    "livereload": "^0.10.3"
   }
 }

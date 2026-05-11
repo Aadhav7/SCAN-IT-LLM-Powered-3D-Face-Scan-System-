@@ -143,11 +143,11 @@
         const user = JSON.parse(localStorage.getItem('loggedInUser'));
         if (!user || !user.email) {
           alert('You are not logged in. Redirecting to login...');
-          window.location.href = 'login.html';
+          window.location.href = 'Login.html';
           return;
         }
 
-        const res = await fetch(`http://localhost:3000/api/attendance?email=${encodeURIComponent(user.email)}`);
+        const res = await fetch(`/api/attendance?email=${encodeURIComponent(user.email)}`);
         if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
 
         const data = await res.json();
