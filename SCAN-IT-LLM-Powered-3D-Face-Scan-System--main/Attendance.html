@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Attendance</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .attendance-container {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 30px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+    .home-button {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 18px;
+      width: 36px;
+      height: 36px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .home-button:hover {
+      background: #c0392b;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 28px;
+      color: #333;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 10px;
+    }
+
+    .attendance-header,
+    .attendance-row {
+      display: grid;
+      grid-template-columns: 1.2fr 2fr 1.2fr 1.2fr 1fr;
+      gap: 10px;
+      padding: 14px 18px;
+      font-size: 15px;
+      align-items: center;
+    }
+
+    .attendance-header {
+      background: #007bff;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .attendance-row {
+      background-color: #f9f9f9;
+      border-bottom: 1px solid #e0e0e0;
+      transition: background 0.2s ease;
+    }
+
+    .attendance-row:nth-child(even) {
+      background-color: #f1f1f1;
+    }
+
+    .attendance-row:hover {
+      background-color: #e3f2fd;
+    }
+
+    .status-present {
+      color: #28a745;
+      font-weight: bold;
+    }
+
+    .status-absent {
+      color: #dc3545;
+      font-weight: bold;
+    }
+
+    .no-data {
+      text-align: center;
+      color: #999;
+      font-style: italic;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .attendance-header,
+      .attendance-row {
+        grid-template-columns: repeat(2, 1fr);
+        font-size: 13px;
+      }
+
+      .home-button {
+        top: 10px;
+        right: 15px;
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="attendance-container">
+    <button class="home-button" onclick="goHome()">×</button>
+    <h2>My Attendance</h2>
+    <div class="attendance-header">
+      <span>Date</span>
+      <span>Name</span>
+      <span>In Time</span>
+      <span>Out Time</span>
+      <span>Status</span>
+    </div>
+    <div id="attendance-list"></div>
+    <div id="no-data-message" class="no-data" style="display: none;">
+      No attendance records found.
+    </div>
+  </div>
+
+  <script>
+    function goHome() {
+      window.location.href = 'index.html'; // ✅ Change this if needed
+    }
+
+    async function fetchAttendance() {
+      try {
+        const user = JSON.parse(localStorage.getItem('loggedInUser'));
+        if (!user || !user.email) {
+          alert('You are not logged in. Redirecting to login...');
+          window.location.href = 'login.html';
+          return;
+        }
+
+        const res = await fetch(`http://localhost:3000/api/attendance?email=${encodeURIComponent(user.email)}`);
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+
+        const data = await res.json();
+        const listContainer = document.getElementById('attendance-list');
+        const noDataMessage = document.getElementById('no-data-message');
+        listContainer.innerHTML = '';
+
+        if (!data.length) {
+          noDataMessage.style.display = 'block';
+          return;
+        }
+
+        noDataMessage.style.display = 'none';
+
+        data.forEach(record => {
+          const row = document.createElement('div');
+          row.classList.add('attendance-row');
+          row.innerHTML = `
+            <span>${record.date || '-'}</span>
+            <span>${record.name || '-'}</span>
+            <span>${record.inTime || '-'}</span>
+            <span>${record.outTime || '-'}</span>
+            <span class="${record.status === 'Present' ? 'status-present' : 'status-absent'}">${record.status || '-'}</span>
+          `;
+          listContainer.appendChild(row);
+        });
+      } catch (err) {
+        console.error('❌ Error loading attendance:', err);
+        alert('Something went wrong loading your attendance.');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', fetchAttendance);
+  </script>
+</body>
+</html>

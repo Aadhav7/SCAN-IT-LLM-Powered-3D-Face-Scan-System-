@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e6f0fa; /* light sky blue */
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      color: #2a3e6f; /* navy blue */
+      position: relative;
+    }
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(42, 62, 111, 0.25);
+      padding: 30px 40px;
+      position: relative;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #1b2a55;
+      margin: 0;
+      letter-spacing: 1.5px;
+    }
+    .timer-controls {
+      position: absolute;
+      top: 10px;
+      right: 0;
+      color: #1b2a55;
+      font-weight: 600;
+      user-select: none;
+      font-size: 14px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+    .timer-controls label {
+      cursor: pointer;
+    }
+    .timer-controls input[type="radio"] {
+      cursor: pointer;
+    }
+    section {
+      margin-bottom: 40px;
+    }
+    section h2 {
+      color: #1b2a55;
+      font-size: 28px;
+      border-bottom: 2px solid #66a0ff;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      box-shadow: 0 3px 10px rgba(102, 160, 255, 0.15);
+    }
+    th, td {
+      padding: 12px 14px;
+      border: 1px solid #a9c3ff;
+      font-size: 14px;
+      color: #2a3e6f;
+      text-align: left;
+    }
+    th {
+      background-color: #3a5bbf; /* strong sky blue */
+      color: #e6f0fa;
+      font-weight: 600;
+    }
+    tbody tr:hover {
+      background-color: #d4e1ff;
+      cursor: default;
+    }
+    .logout {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #3a5bbf;
+      color: #e6f0fa;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(58, 91, 191, 0.3);
+      transition: background-color 0.3s ease;
+      user-select: none;
+      z-index: 100;
+    }
+    .logout:hover {
+      background-color: #1e3b8a;
+    }
+    .clear-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #66a0ff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 14px 20px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(102, 160, 255, 0.4);
+      transition: background-color 0.3s ease;
+      user-select: none;
+      z-index: 100;
+      font-size: 16px;
+    }
+    .clear-btn:hover {
+      background-color: #3a75e0;
+    }
+    .timer {
+      position: fixed;
+      top: 70px;
+      right: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #3a5bbf;
+      user-select: none;
+      z-index: 100;
+    }
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 10px;
+      }
+      .container {
+        padding: 20px 25px;
+      }
+      header h1 {
+        font-size: 28px;
+      }
+      section h2 {
+        font-size: 22px;
+      }
+      th, td {
+        font-size: 13px;
+        padding: 10px 8px;
+      }
+      .logout {
+        top: 10px;
+        left: 10px;
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+      .clear-btn {
+        bottom: 20px;
+        right: 20px;
+        padding: 12px 16px;
+        font-size: 14px;
+      }
+      .timer {
+        top: 50px;
+        right: 10px;
+        font-size: 14px;
+      }
+      .timer-controls {
+        top: 40px;
+        right: 10px;
+        font-size: 12px;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="logout" onclick="logout()" aria-label="Logout">Logout</button>
+  <button class="clear-btn" onclick="clearTables()" aria-label="Clear Attendance Tables">Clear Tables</button>
+
+  <div class="container">
+    <header>
+      <h1>Admin Dashboard</h1>
+      <div class="timer-controls" role="radiogroup" aria-label="Auto-clear timer options">
+        <label>
+          <input type="radio" name="autoClearTimer" value="2" checked />
+          2 min
+        </label>
+        <label>
+          <input type="radio" name="autoClearTimer" value="720" />
+          12 hrs
+        </label>
+        <label>
+          <input type="radio" name="autoClearTimer" value="1440" />
+          24 hrs
+        </label>
+        <label>
+          <input type="radio" name="autoClearTimer" value="off" />
+          Off
+        </label>
+      </div>
+    </header>
+
+    <section id="todaySection">
+      <h2>Today's Attendance</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>In Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="todayAttendanceBody"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>All Attendance Records</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>In Time</th>
+            <th>Out Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="allAttendanceBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <div class="timer" id="timer" aria-live="polite" aria-atomic="true">Clearing in: 2:00</div>
+
+  <script>
+    const today = new Date().toISOString().split('T')[0];
+    let countdown = 120; // default 2 mins in seconds
+    let interval = null;
+
+    async function fetchAttendance() {
+      try {
+        const res = await fetch('http://localhost:3000/api/attendance');
+        if (!res.ok) throw new Error('Network response was not ok');
+        const data = await res.json();
+
+        const todayBody = document.getElementById('todayAttendanceBody');
+        const allBody = document.getElementById('allAttendanceBody');
+
+        todayBody.innerHTML = '';
+        allBody.innerHTML = '';
+
+        data.forEach(record => {
+          const todayRow = `
+            <tr>
+              <td>${record.name}</td>
+              <td>${record.email}</td>
+              <td>${record.inTime || '-'}</td>
+              <td>${record.status}</td>
+            </tr>
+          `;
+          const allRow = `
+            <tr>
+              <td>${record.date}</td>
+              <td>${record.name}</td>
+              <td>${record.email}</td>
+              <td>${record.inTime || '-'}</td>
+              <td>${record.outTime || '-'}</td>
+              <td>${record.status}</td>
+            </tr>
+          `;
+
+          if (record.date === today) {
+            todayBody.innerHTML += todayRow;
+          }
+          allBody.innerHTML += allRow;
+        });
+      } catch (error) {
+        console.error('Failed to fetch attendance:', error);
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('adminUser');
+      window.location.href = 'Admin.html'; // updated redirect page
+    }
+
+    function clearTables() {
+      document.getElementById('todayAttendanceBody').innerHTML = '';
+      document.getElementById('allAttendanceBody').innerHTML = '';
+      resetTimer();
+    }
+
+    function updateTimer() {
+      const timerEl = document.getElementById('timer');
+      if (countdown === null) {
+        timerEl.textContent = 'Auto-clear is off';
+        return;
+      }
+      const minutes = Math.floor(countdown / 60);
+      const seconds = countdown % 60;
+      timerEl.textContent = `Clearing in: ${minutes}:${seconds.toString().padStart(2,'0')}`;
+      if (countdown === 0) {
+        clearTables();
+      } else {
+        countdown--;
+      }
+    }
+
+    function resetTimer() {
+      const selectedValue = document.querySelector('input[name="autoClearTimer"]:checked').value;
+      if (interval) {
+        clearInterval(interval);
+        interval = null;
+      }
+
+      if (selectedValue === 'off') {
+        countdown = null;
+        updateTimer();
+      } else {
+        countdown = parseInt(selectedValue) * 60;
+        updateTimer(); // immediate update
+        interval = setInterval(updateTimer, 1000);
+      }
+    }
+
+    // Listen to radio changes for auto-clear timer
+    document.querySelectorAll('input[name="autoClearTimer"]').forEach(radio => {
+      radio.addEventListener('change', resetTimer);
+    });
+
+    // Initial attendance fetch + set interval to refresh data every 1 min
+    fetchAttendance();
+    setInterval(fetchAttendance, 60 * 1000); // every 60 seconds
+
+    resetTimer();
+  </script>
+</body>
+</html>

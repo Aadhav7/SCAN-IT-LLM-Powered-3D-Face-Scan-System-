@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Report to Admin</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .report-panel {
+      width: 100%;
+      max-width: 400px;
+      padding: 40px 30px;
+      background-color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 22px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+      font-size: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #444;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #e6d9ba;
+      padding: 8px 5px;
+      font-size: 14px;
+      outline: none;
+      background: transparent;
+      color: #333;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      border-bottom-color: #c0a96c;
+    }
+
+    textarea {
+      resize: vertical;
+      height: 80px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #000;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="report-panel" id="reportPanel">
+    <div class="close-btn" id="closeBtn">&times;</div>
+    <h2>Report to Admin</h2>
+    <form id="reportForm">
+      <div class="form-group">
+        <label for="reportName">Your Name</label>
+        <input type="text" id="reportName" required />
+      </div>
+      <div class="form-group">
+        <label for="reportEmail">Your Email</label>
+        <input type="email" id="reportEmail" required />
+      </div>
+      <div class="form-group">
+        <label for="reportMessage">Your Message</label>
+        <textarea id="reportMessage" required></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send Report</button>
+      <div class="message" id="reportStatus"></div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('reportForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('reportName').value;
+      const email = document.getElementById('reportEmail').value;
+      const message = document.getElementById('reportMessage').value;
+      const status = document.getElementById('reportStatus');
+
+      // Simulate sending data
+      status.style.color = 'green';
+      status.textContent = 'Report sent successfully!';
+
+      // Clear form
+      this.reset();
+    });
+
+  document.getElementById('closeBtn').addEventListener('click', function () {
+    window.history.back(); // This goes to the previous page in browser history
+  });
+  </script>
+</body>
+</html>

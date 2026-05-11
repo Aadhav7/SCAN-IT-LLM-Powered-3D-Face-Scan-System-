@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Log In</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #fff;
+    }
+
+    .container {
+      width: 300px;
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin: 10px 0 5px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      border: none;
+      border-bottom: 1px solid #d9cbb1;
+      padding: 10px 5px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: transparent;
+      border: none;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .signup-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .signup-link a {
+      color: #000;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="loginContainer">
+    <div class="close-btn" id="closeBtn">&times;</div>
+    <h2>Log In</h2>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required />
+
+      <button type="submit">Log in</button>
+    </form>
+    <div class="signup-link">
+      Not a member? <a href="form.html">Sign Up</a>
+    </div>
+  </div>
+
+  <script>
+    // Close button redirects to index.html
+    document.getElementById("closeBtn").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+
+    // Handle login form submission
+    document.getElementById('loginForm').addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      try {
+        const response = await fetch('http://localhost:3000/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          localStorage.setItem('loggedInUser', JSON.stringify(data.user));
+          alert('Login successful! Redirecting to attendance page...');
+          window.location.href = 'attendance.html';
+        } else {
+          alert(data.message || 'Login failed');
+        }
+      } catch (error) {
+        console.error('Error during login:', error);
+        alert('Server error during login. Please try again later.');
+      }
+    });
+  </script>
+</body>
+</html>
