@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "routes": [
+    {
+      "src": "/backend/(.*)",
+      "status": 404
+    },
+    {
+      "src": "/node_modules/(.*)",
+      "status": 404
+    },
+    {
+      "src": "/(server\\.js|package(-lock)?\\.json|vercel\\.json|\\.env.*|Readme\\.txt)",
+      "status": 404
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/assets/(.*)",
+      "dest": "/SCAN-IT-LLM-Powered-3D-Face-Scan-System--main/assets/$1"
+    },
+    {
+      "src": "/forms/(.*)",
+      "dest": "/SCAN-IT-LLM-Powered-3D-Face-Scan-System--main/forms/$1"
+    },
+    {
+      "src": "/(.*\\.html)",
+      "dest": "/SCAN-IT-LLM-Powered-3D-Face-Scan-System--main/$1"
+    },
+    {
+      "src": "/",
+      "dest": "/SCAN-IT-LLM-Powered-3D-Face-Scan-System--main/index.html"
+    }
+  ]
+}
