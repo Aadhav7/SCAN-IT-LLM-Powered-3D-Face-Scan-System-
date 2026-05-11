@@ -2,8 +2,7 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
-// Use .env URI or fallback (make sure .env is set properly)
-const mongoURI = process.env.MONGO_URI || 'mongodb+srv://SCANadmin:Scan2025%24@cluster0.ks8aclq.mongodb.net/ScanIT?retryWrites=true&w=majority&appName=Cluster0';
+const mongoURI = process.env.MONGODB_URI || process.env.MONGO_URI;
 
 if (!mongoURI) {
   console.error('❌ MongoDB URI is missing.');
@@ -61,9 +60,13 @@ async function createAdmin(email, password) {
   }
 }
 
-// Admin credentials
-const ADMIN_EMAIL = 'iamaathavan07@gmail.com';
-const ADMIN_PASSWORD = 'Scan123';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+
+if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
+  console.error('Admin email and password must be set in ADMIN_EMAIL and ADMIN_PASSWORD.');
+  process.exit(1);
+}
 
 // Run seeding
 createAdmin(ADMIN_EMAIL, ADMIN_PASSWORD);

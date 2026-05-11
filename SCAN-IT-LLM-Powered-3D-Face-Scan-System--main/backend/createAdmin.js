@@ -2,8 +2,12 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
-// MongoDB URI - either from .env or fallback here
-const mongoURI = process.env.MONGO_URI || 'mongodb+srv://SCANadmin:Scan2025%24@cluster0.ks8aclq.mongodb.net/ScanIT?retryWrites=true&w=majority&appName=Cluster0';
+const mongoURI = process.env.MONGODB_URI || process.env.MONGO_URI;
+
+if (!mongoURI) {
+  console.error('MongoDB URI must be set in MONGODB_URI.');
+  process.exit(1);
+}
 
 // Connect to MongoDB
 mongoose.connect(mongoURI, {
@@ -47,9 +51,13 @@ async function createAdmin(email, password) {
   }
 }
 
-// Change these credentials as needed
-const ADMIN_EMAIL = 'iamaathavan07@gmail.com';
-const ADMIN_PASSWORD = 'Scan123';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+
+if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
+  console.error('Admin email and password must be set in ADMIN_EMAIL and ADMIN_PASSWORD.');
+  process.exit(1);
+}
 
 // Run the script
 createAdmin(ADMIN_EMAIL, ADMIN_PASSWORD);

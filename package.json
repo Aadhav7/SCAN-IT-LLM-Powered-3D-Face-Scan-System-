@@ -1,0 +1,10 @@
+{
+  "name": "scan-it-root",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix SCAN-IT-LLM-Powered-3D-Face-Scan-System--main run build",
+    "deploy-check": "npm --prefix SCAN-IT-LLM-Powered-3D-Face-Scan-System--main run deploy-check",
+    "start": "npm --prefix SCAN-IT-LLM-Powered-3D-Face-Scan-System--main run start",
+    "dev": "npm --prefix SCAN-IT-LLM-Powered-3D-Face-Scan-System--main run dev"
+  }
+}

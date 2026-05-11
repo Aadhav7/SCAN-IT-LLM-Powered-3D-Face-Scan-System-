@@ -7,8 +7,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// MongoDB connection
-const mongoURI = 'mongodb+srv://SCANadmin:Scan2025%24@cluster0.ks8aclq.mongodb.net/ScanIT?retryWrites=true&w=majority&appName=Cluster0';
+const mongoURI = process.env.MONGODB_URI || process.env.MONGO_URI;
+
+if (!mongoURI) {
+  throw new Error('MONGODB_URI environment variable is required');
+}
 
 mongoose.connect(mongoURI, {
   useNewUrlParser: true,

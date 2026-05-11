@@ -3,7 +3,13 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
   try {
-    await mongoose.connect('mongodb://localhost:27017/your-db-name', {
+    const mongoURI = process.env.MONGODB_URI || process.env.MONGO_URI;
+
+    if (!mongoURI) {
+      throw new Error('MONGODB_URI environment variable is required');
+    }
+
+    await mongoose.connect(mongoURI, {
       useNewUrlParser: true,
       useUnifiedTopology: true,
     });
